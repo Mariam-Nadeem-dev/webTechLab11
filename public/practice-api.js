@@ -28,6 +28,17 @@
       return res.json();
     });
 
+  // Course data for Task 6
+  const coursesData = [
+    { id: 1, title: "HTML Basics", category: "Web", price: 0, hours: 6 },
+    { id: 2, title: "CSS Layouts", category: "Web", price: 1500, hours: 8 },
+    { id: 3, title: "JavaScript Starter", category: "Web", price: 2500, hours: 10 },
+    { id: 4, title: "Python for Beginners", category: "Programming", price: 2000, hours: 12 },
+    { id: 5, title: "Data Analysis", category: "Data", price: 3500, hours: 14 },
+    { id: 6, title: "UI Design Basics", category: "Design", price: 1800, hours: 7 }
+  ];
+
+
   window.fetch = function (url, options) {
     const u = new URL(url, window.location.href);
 
@@ -44,6 +55,20 @@
     }
 
     const path = u.pathname.replace(/\/$/, "");
+
+    // Return courses according to selected category
+    if (path === "/courses") {
+      const category = u.searchParams.get("category");
+
+      const filteredCourses = category
+        ? coursesData.filter((course) => course.category === category)
+        : coursesData;
+
+      return wait(300).then(() =>
+        reply(200, filteredCourses)
+      );
+    }
+
 
     // Simulate a server error
     if (path === "/broken") {

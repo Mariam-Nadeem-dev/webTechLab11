@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 
+import CourseFinder from "./practice/CourseFinder";
 import ShopHeader from "./components/Layout/ShopHeader";
 import ProductSection from "./components/Products/ProductSection";
 import CafeDrinksPage from "./components/Task8/CafeDrinksPage";
@@ -12,6 +13,8 @@ import CakeBuilder from "./practice/CakeBuilder";
 import FAQ from "./practice/FAQ";
 
 function App() {
+  const [currentPage, setCurrentPage] = useState("bakebox");
+
   const [cartItems, setCartItems] = useState(() => {
     const savedCart = localStorage.getItem("bakeBoxCart");
     return savedCart ? JSON.parse(savedCart) : [];
@@ -25,16 +28,20 @@ function App() {
 
   // Load bakery products from practice API
   useEffect(() => {
+    if (currentPage !== "bakebox") {
+      return;
+    }
+
     setLoading(true);
     setError("");
 
-   const apiUrl = `https://api.gutech.example/products?search=${encodeURIComponent(searchTerm)}`;
+    const apiUrl = `https://api.gutech.example/products?search=${encodeURIComponent(searchTerm)}`;
 
     fetch(apiUrl)
       .then((res) => {
-       if (!res.ok) {
-  throw new Error(`Server Error: ${res.status}`);
-}
+        if (!res.ok) {
+          throw new Error(`Server Error: ${res.status}`);
+        }
 
         return res.json();
       })
@@ -42,12 +49,12 @@ function App() {
         setProducts(data);
       })
       .catch((error) => {
-  setError(error.message);
-})
+        setError(error.message);
+      })
       .finally(() => {
         setLoading(false);
       });
-  }, [searchTerm, tries]);
+  }, [searchTerm, tries, currentPage]);
 
   // Save cart in localStorage
   useEffect(() => {
@@ -61,10 +68,15 @@ function App() {
 
   // Update browser tab title
   useEffect(() => {
-    document.title =
-      cartCount === 0 ? "Bake Box" : `Bake Box (${cartCount})`;
-  }, [cartCount]);
+    if (currentPage === "courses") {
+      document.title = "Course Finder";
+    } else {
+      document.title =
+        cartCount === 0 ? "Bake Box" : `Bake Box (${cartCount})`;
+    }
+  }, [cartCount, currentPage]);
 
+  // Add product to cart
   function addToCart(product, quantity) {
     setCartItems((currentCart) => {
       const existingProduct = currentCart.find(
@@ -83,6 +95,7 @@ function App() {
     });
   }
 
+  // Update cart quantity
   function updateCartQuantity(cartKey, quantity) {
     setCartItems((currentCart) =>
       currentCart
@@ -93,52 +106,81 @@ function App() {
     );
   }
 
+  // Remove product from cart
   function removeFromCart(cartKey) {
     setCartItems((currentCart) =>
       currentCart.filter((item) => item.cartKey !== cartKey)
     );
   }
 
+  // Clear cart
   function clearCart() {
     setCartItems([]);
   }
 
   return (
     <div className="app">
-      <ShopHeader cartCount={cartCount} />
 
-      <main>
-        <ProductSection
-          addToCart={addToCart}
-          products={products}
-          searchTerm={searchTerm}
-          setSearchTerm={setSearchTerm}
-          loading={loading}
-          error={error}
-          onRetry={() => {
-            setTries((current) => current + 1);
-          }}
-        />
+      {/* Page switching buttons */}
+      <div className="page-switcher">
+        <button
+          className={currentPage === "bakebox" ? "active-page" : ""}
+          onClick={() => setCurrentPage("bakebox")}
+        >
+          Bake Box
+        </button>
 
-        <CakeBuilder addToCart={addToCart} />
+        <button
+          className={currentPage === "courses" ? "active-page" : ""}
+          onClick={() => setCurrentPage("courses")}
+        >
+          Course Finder
+        </button>
+      </div>
 
-        <CafeDrinksPage addToCart={addToCart} />
+      {/* Bake Box Page */}
+      {currentPage === "bakebox" ? (
+        <>
+          <ShopHeader cartCount={cartCount} />
 
-        <ReviewSection />
+          <main>
+            <ProductSection
+              addToCart={addToCart}
+              products={products}
+              searchTerm={searchTerm}
+              setSearchTerm={setSearchTerm}
+              loading={loading}
+              error={error}
+              onRetry={() => {
+                setTries((current) => current + 1);
+              }}
+            />
 
-        <FAQ />
+            <CakeBuilder addToCart={addToCart} />
 
-        <Cart
-          cartItems={cartItems}
-          removeFromCart={removeFromCart}
-          updateCartQuantity={updateCartQuantity}
-          clearCart={clearCart}
-        />
+            <CafeDrinksPage addToCart={addToCart} />
 
-        <OrderInfo />
-      </main>
+            <ReviewSection />
 
-      <Footer />
+            <FAQ />
+
+            <Cart
+              cartItems={cartItems}
+              removeFromCart={removeFromCart}
+              updateCartQuantity={updateCartQuantity}
+              clearCart={clearCart}
+            />
+
+            <OrderInfo />
+          </main>
+
+          <Footer />
+        </>
+      ) : (
+        /* Course Finder Page */
+        <CourseFinder />
+      )}
+
     </div>
   );
 }
