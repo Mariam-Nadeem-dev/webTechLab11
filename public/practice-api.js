@@ -38,6 +38,37 @@
     { id: 6, title: "UI Design Basics", category: "Design", price: 1800, hours: 7 }
   ];
 
+  // Campus events data for Task 7
+  const eventsData = [
+    {
+      id: 1,
+      title: "Tech Innovation Expo",
+      date: "2026-12-20",
+      location: "Main Campus",
+      description: "Explore new technology projects and student innovations."
+    },
+    {
+      id: 2,
+      title: "Programming Workshop",
+      date: "2026-12-22",
+      location: "Computer Lab",
+      description: "A beginner-friendly programming learning session."
+    },
+    {
+      id: 3,
+      title: "Sports Day",
+      date: "2026-12-25",
+      location: "University Ground",
+      description: "A fun day of sports and student activities."
+    },
+    {
+      id: 4,
+      title: "Career Guidance Seminar",
+      date: "2026-12-28",
+      location: "Auditorium",
+      description: "Learn about career opportunities and professional skills."
+    }
+  ];
 
   window.fetch = function (url, options) {
     const u = new URL(url, window.location.href);
@@ -56,7 +87,7 @@
 
     const path = u.pathname.replace(/\/$/, "");
 
-    // Return courses according to selected category
+    // Return courses
     if (path === "/courses") {
       const category = u.searchParams.get("category");
 
@@ -69,6 +100,14 @@
       );
     }
 
+    // Return campus events
+    if (path === "/events") {
+      return wait(500).then(() =>
+        reply(200, {
+          results: eventsData
+        })
+      );
+    }
 
     // Simulate a server error
     if (path === "/broken") {

@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 
 import CourseFinder from "./practice/CourseFinder";
+import CampusEvents from "./practice/CampusEvents";
 import ShopHeader from "./components/Layout/ShopHeader";
 import ProductSection from "./components/Products/ProductSection";
 import CafeDrinksPage from "./components/Task8/CafeDrinksPage";
@@ -70,6 +71,8 @@ function App() {
   useEffect(() => {
     if (currentPage === "courses") {
       document.title = "Course Finder";
+    } else if (currentPage === "events") {
+      document.title = "Campus Events";
     } else {
       document.title =
         cartCount === 0 ? "Bake Box" : `Bake Box (${cartCount})`;
@@ -136,6 +139,13 @@ function App() {
         >
           Course Finder
         </button>
+
+        <button
+          className={currentPage === "events" ? "active-page" : ""}
+          onClick={() => setCurrentPage("events")}
+        >
+          Campus Events
+        </button>
       </div>
 
       {/* Bake Box Page */}
@@ -176,9 +186,12 @@ function App() {
 
           <Footer />
         </>
-      ) : (
+      ) : currentPage === "courses" ? (
         /* Course Finder Page */
         <CourseFinder />
+      ) : (
+        /* Campus Events Page */
+        <CampusEvents />
       )}
 
     </div>
