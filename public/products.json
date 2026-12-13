@@ -1,0 +1,58 @@
+
+[
+  {
+    "id": 1,
+    "name": "Brownies",
+    "price": 450,
+    "description": "Rich, fudgy brownies with a soft chocolate centre.",
+    "inStock": true,
+    "left": 12,
+    "image": "/images/brownies.jfif",
+    "imageAlt": "Brownies",
+    "badgeText": "Best seller"
+  },
+  {
+    "id": 2,
+    "name": "Nankhatai",
+    "price": 350,
+    "description": "Traditional buttery biscuits with a delicate, crumbly texture.",
+    "inStock": true,
+    "left": 8,
+    "image": "/images/nankhatai.jfif",
+    "imageAlt": "Nankhatai",
+    "badgeText": "New"
+  },
+  {
+    "id": 3,
+    "name": "Cinnamon Rolls",
+    "price": 500,
+    "description": "Crispy rolls with a savoury, flavourful filling.",
+    "inStock": false,
+    "left": 10,
+    "image": "/images/cinnamon-rolls.jfif",
+    "imageAlt": "Rolls",
+    "badgeText": "Out of stock"
+  },
+  {
+    "id": 4,
+    "name": "Cupcakes",
+    "price": 400,
+    "description": "Soft, freshly baked cupcakes topped with sweet frosting.",
+    "inStock": true,
+    "left": 2,
+    "image": "/images/cupcakes.jpg",
+    "imageAlt": "Cupcakes",
+    "badgeText": "Best Seller"
+  },
+  {
+    "id": 5,
+    "name": "Cookies",
+    "price": 300,
+    "description": "Crunchy golden cookies, perfect for a sweet snack.",
+    "inStock": true,
+    "left": 20,
+    "image": "/images/cookies.jpg",
+    "imageAlt": "Cookies",
+    "badgeText": "New"
+  }
+]
