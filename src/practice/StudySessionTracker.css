@@ -1,0 +1,346 @@
+
+.study-page {
+  min-height: 100vh;
+  padding-bottom: 70px;
+  background: #fff7ef;
+  color: #51343a;
+}
+
+.study-hero {
+  text-align: center;
+  padding: 75px 20px;
+  background: linear-gradient(135deg, #4a1424, #7b263a);
+  color: #fff7ef;
+  border-bottom: 5px solid #d6a85f;
+}
+
+.study-hero span,
+.study-label {
+  color: #c28b69;
+  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.study-hero span {
+  color: #e8b9a9;
+}
+
+.study-hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 18px 0;
+}
+
+.study-hero p {
+  color: #f4e3da;
+  line-height: 1.7;
+}
+
+.study-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1050px;
+  margin: -30px auto 45px;
+  padding: 0 20px;
+}
+
+.study-stat {
+  background: white;
+  text-align: center;
+  padding: 25px 12px;
+  border-radius: 16px;
+  border: 1px solid #e8d2c8;
+  box-shadow: 0 8px 25px #4a142415;
+}
+
+.study-stat span {
+  font-size: 27px;
+}
+
+.study-stat h2 {
+  color: #7b263a;
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.study-stat p {
+  font-size: 13px;
+  color: #806a69;
+}
+
+.study-content {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  align-items: stretch;
+}
+
+.study-card {
+  background: #fff;
+  border: 1px solid #e8d2c8;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 10px 30px #4a142410;
+}
+
+.study-card h2 {
+  color: #7b263a;
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+.study-card p {
+  color: #806a69;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.goal-options {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.goal-options button,
+.goal-actions button,
+.history-heading button {
+  border: 1px solid #e8b9a9;
+  background: #fff7ef;
+  color: #7b263a;
+  border-radius: 25px;
+  padding: 10px 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.goal-options button:hover,
+.goal-options .selected-goal {
+  background: #7b263a;
+  color: white;
+  border-color: #7b263a;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #51343a;
+}
+
+.goal-progress {
+  margin: 25px 0;
+}
+
+.progress-track {
+  height: 12px;
+  background: #f4e3da;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7b263a, #d6a85f);
+  border-radius: 20px;
+  transition: width .4s;
+}
+
+.goal-card h3 {
+  color: #7b263a;
+  margin-bottom: 15px;
+}
+
+.goal-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.goal-actions button:first-child,
+.timer-actions button:first-child {
+  background: #7b263a;
+  color: white;
+  border-color: #7b263a;
+}
+
+.goal-success {
+  color: #477653 !important;
+  font-weight: 800;
+  margin-top: 20px;
+}
+
+.goal-message {
+  margin-top: 20px;
+}
+
+.timer-card label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 20px 0 8px;
+}
+
+.timer-card select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e8d2c8;
+  border-radius: 10px;
+  background: #fff7ef;
+  color: #51343a;
+  font: inherit;
+}
+
+.timer-display {
+  text-align: center;
+  font-size: clamp(55px, 8vw, 75px);
+  font-weight: 800;
+  color: #7b263a;
+  margin: 25px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.timer-actions button {
+  padding: 13px 22px;
+  border: 1px solid #e8b9a9;
+  border-radius: 30px;
+  font-weight: 700;
+  background: #fff7ef;
+  color: #7b263a;
+  cursor: pointer;
+}
+
+.timer-actions .timer-reset {
+  background: #e8b9a9;
+  color: #4a1424;
+}
+
+.notes-card,
+.history-card {
+  max-width: 1060px;
+  margin: 30px auto;
+}
+
+.notes-card textarea {
+  width: 100%;
+  margin: 20px 0 10px;
+  padding: 17px;
+  border: 1px solid #e8d2c8;
+  border-radius: 12px;
+  resize: vertical;
+  font: inherit;
+  color: #51343a;
+  background: #fffaf6;
+  outline-color: #7b263a;
+}
+
+.notes-card small {
+  color: #477653;
+  font-weight: 700;
+}
+
+.history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.study-session {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 5px;
+  border-bottom: 1px solid #e8d2c8;
+}
+
+.study-session div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.study-session strong {
+  color: #7b263a;
+}
+
+.study-session small {
+  color: #806a69;
+}
+
+.study-session > span {
+  font-weight: 800;
+  color: #7b263a;
+}
+
+.empty-history {
+  text-align: center;
+  padding: 35px 10px;
+}
+
+.empty-history span {
+  font-size: 38px;
+}
+
+.empty-history h3 {
+  margin: 12px;
+  color: #7b263a;
+}
+
+@media(max-width: 750px) {
+  .study-content {
+    grid-template-columns: 1fr;
+  }
+
+  .study-stats {
+    gap: 10px;
+  }
+
+  .study-stat {
+    padding: 20px 8px;
+  }
+
+  .study-stat h2 {
+    font-size: 25px;
+  }
+
+  .study-stat p {
+    font-size: 11px;
+  }
+
+  .study-card {
+    padding: 23px 18px;
+  }
+
+  .notes-card,
+  .history-card {
+    margin: 20px 14px;
+  }
+}
+
+@media(max-width: 430px) {
+  .study-stats {
+    grid-template-columns: 1fr;
+    margin-top: 20px;
+  }
+
+  .study-hero {
+    padding: 55px 18px;
+  }
+}

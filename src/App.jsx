@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 
 import CourseFinder from "./practice/CourseFinder";
 import CampusEvents from "./practice/CampusEvents";
+import StudySessionTracker from "./practice/StudySessionTracker";
+
 import ShopHeader from "./components/Layout/ShopHeader";
 import ProductSection from "./components/Products/ProductSection";
 import CafeDrinksPage from "./components/Task8/CafeDrinksPage";
@@ -10,6 +12,7 @@ import ReviewSection from "./components/Reviews/ReviewSection";
 import Cart from "./components/Cart.jsx";
 import OrderInfo from "./components/Order/OrderInfo";
 import Footer from "./components/Layout/Footer";
+
 import CakeBuilder from "./practice/CakeBuilder";
 import FAQ from "./practice/FAQ";
 
@@ -27,11 +30,9 @@ function App() {
   const [searchTerm, setSearchTerm] = useState("");
   const [tries, setTries] = useState(0);
 
-  // Load bakery products from practice API
+  // Load bakery products
   useEffect(() => {
-    if (currentPage !== "bakebox") {
-      return;
-    }
+    if (currentPage !== "bakebox") return;
 
     setLoading(true);
     setError("");
@@ -73,6 +74,8 @@ function App() {
       document.title = "Course Finder";
     } else if (currentPage === "events") {
       document.title = "Campus Events";
+    } else if (currentPage === "study") {
+      document.title = "Study & Goal Tracker";
     } else {
       document.title =
         cartCount === 0 ? "Bake Box" : `Bake Box (${cartCount})`;
@@ -124,8 +127,9 @@ function App() {
   return (
     <div className="app">
 
-      {/* Page switching buttons */}
+      {/* Page Navigation */}
       <div className="page-switcher">
+
         <button
           className={currentPage === "bakebox" ? "active-page" : ""}
           onClick={() => setCurrentPage("bakebox")}
@@ -146,6 +150,14 @@ function App() {
         >
           Campus Events
         </button>
+
+        <button
+          className={currentPage === "study" ? "active-page" : ""}
+          onClick={() => setCurrentPage("study")}
+        >
+          Study Tracker
+        </button>
+
       </div>
 
       {/* Bake Box Page */}
@@ -187,12 +199,21 @@ function App() {
           <Footer />
         </>
       ) : currentPage === "courses" ? (
+
         /* Course Finder Page */
         <CourseFinder />
-      ) : (
+
+      ) : currentPage === "events" ? (
+
         /* Campus Events Page */
         <CampusEvents />
-      )}
+
+      ) : currentPage === "study" ? (
+
+        /* Study & Goal Tracker Page */
+        <StudySessionTracker />
+
+      ) : null}
 
     </div>
   );
