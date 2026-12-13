@@ -1,49 +1,139 @@
-import { cart } from "./data/cart.js";
 
-function Cart() {
-  // Calculate subtotal using a loop
-  let subtotal = 0;
+function Cart({
+  cartItems = [],
+  removeFromCart,
+  updateCartQuantity,
+  clearCart,
+}) {
+  const subtotal = cartItems.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
 
-  for (let i = 0; i < cart.length; i++) {
-    subtotal += cart[i].price * cart[i].quantity;
-  }
-
-  // Calculate delivery charges
-  const delivery = subtotal >= 3000 ? 0 : 100;
-
+  const delivery = subtotal === 0 || subtotal >= 3000 ? 0 : 100;
   const total = subtotal + delivery;
 
   return (
-    <section className="cart-section">
-      <h2>My Cart</h2>
+    <section className="cart-section" id="cart">
+      <h2>My Box</h2>
 
-      {cart.length > 0 ? (
+      <p className="cart-intro">
+        Your freshly picked bakery treats, all in one place.
+      </p>
+
+      {cartItems.length > 0 ? (
         <>
           <div className="cart-items">
-            {cart.map((item) => (
-              <div className="cart-item" key={item.id}>
-                <h3>{item.name}</h3>
-                <p>Price: Rs {item.price}</p>
-                <p>Quantity: {item.quantity}</p>
-                <p>
-                  Total: Rs {item.price * item.quantity}
-                </p>
-              </div>
+            {cartItems.map((item) => (
+              <article className="cart-item" key={item.cartKey}>
+                {item.image && (
+                  <img
+                    className="cart-item-image"
+                    src={item.image}
+                    alt={item.name}
+                  />
+                )}
+
+                <div className="cart-item-info">
+                  <h3>{item.name}</h3>
+
+                  {item.category && <p>{item.category}</p>}
+
+                  <p>Rs {item.price} each</p>
+
+                  <div className="cart-quantity-control">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateCartQuantity(
+                          item.cartKey,
+                          item.quantity - 1
+                        )
+                      }
+                      aria-label={`Remove one ${item.name}`}
+                    >
+                      −
+                    </button>
+
+                    <span>{item.quantity}</span>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateCartQuantity(
+                          item.cartKey,
+                          item.quantity + 1
+                        )
+                      }
+                      aria-label={`Add one ${item.name}`}
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                <div className="cart-item-end">
+                  <strong>
+                    Rs {item.price * item.quantity}
+                  </strong>
+
+                  <button
+                    type="button"
+                    className="remove-cart-item"
+                    onClick={() => removeFromCart(item.cartKey)}
+                  >
+                    Remove
+                  </button>
+                </div>
+              </article>
             ))}
           </div>
 
           <div className="cart-summary">
-            <p>Subtotal: Rs {subtotal}</p>
-
             <p>
-              Delivery: {delivery === 0 ? "Free" : `Rs ${delivery}`}
+              <span>Subtotal</span>
+              <strong>Rs {subtotal}</strong>
             </p>
 
-            <h3>Grand Total: Rs {total}</h3>
+            <p>
+              <span>Delivery</span>
+              <strong>
+                {delivery === 0 ? "Free" : `Rs ${delivery}`}
+              </strong>
+            </p>
+
+            {subtotal > 0 && subtotal < 3000 && (
+              <p className="delivery-note">
+                Add Rs {3000 - subtotal} more for free delivery.
+              </p>
+            )}
+
+            <h3>
+              <span>Grand Total</span>
+              <strong>Rs {total}</strong>
+            </h3>
+
+            <button
+              type="button"
+              className="clear-cart-btn"
+              onClick={clearCart}
+            >
+              Clear My Box
+            </button>
           </div>
         </>
       ) : (
-        <p>Your box is empty. Add something yummy!</p>
+        <div className="empty-cart">
+          <span className="empty-cart-icon">♡</span>
+
+          <h3>Your box is waiting for something yummy!</h3>
+
+          <p>
+            Choose your favourite bakes and drinks to get started.
+          </p>
+
+          <a href="#shop">Explore the bakery</a>
+        </div>
       )}
     </section>
   );

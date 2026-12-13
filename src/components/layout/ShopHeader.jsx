@@ -2,11 +2,11 @@
 import Logo from "./Logo";
 import NavLinks from "./NavLinks";
 
-function ShopHeader() {
+function ShopHeader({ cartCount = 0 }) {
   return (
     <header className="shop-header">
       <Logo />
-      <NavLinks />
+      <NavLinks cartCount={cartCount} />
     </header>
   );
 }

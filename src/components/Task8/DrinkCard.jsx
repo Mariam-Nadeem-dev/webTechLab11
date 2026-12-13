@@ -10,6 +10,8 @@ function DrinkCard({
   left,
   badgeText,
   image,
+  cartKey,
+  addToCart,
 }) {
   return (
     <ProductCard
@@ -22,6 +24,8 @@ function DrinkCard({
       badgeText={badgeText}
       inStock={available}
       left={left}
+      cartKey={cartKey}
+      addToCart={addToCart}
     />
   );
 }

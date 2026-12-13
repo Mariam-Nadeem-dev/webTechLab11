@@ -2,7 +2,7 @@
 import { drinks } from "../data/cafeDrinks.js";
 import DrinkCard from "./DrinkCard.jsx";
 
-function CafeDrinksPage() {
+function CafeDrinksPage({ addToCart }) {
   const totalDrinks = drinks.length;
 
   return (
@@ -20,7 +20,12 @@ function CafeDrinksPage() {
       ) : (
         <div className="drinks-list">
           {drinks.map((drink) => (
-            <DrinkCard key={drink.id} {...drink} />
+            <DrinkCard
+              key={drink.id}
+              {...drink}
+              cartKey={`drink-${drink.id}`}
+              addToCart={addToCart}
+            />
           ))}
         </div>
       )}

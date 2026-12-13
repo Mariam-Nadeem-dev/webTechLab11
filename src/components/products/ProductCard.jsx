@@ -12,6 +12,8 @@ function ProductCard({
   badgeText,
   inStock,
   left,
+  cartKey,
+  addToCart,
 }) {
   const [qty, setQty] = useState(1);
   const [soldOut, setSoldOut] = useState(!inStock);
@@ -86,8 +88,23 @@ function ProductCard({
               Line total: Rs {lineTotal}
             </p>
 
-            <button className="add-to-box-btn">
-              Add to cart
+            <button
+              className="add-to-box-btn"
+              onClick={() =>
+                addToCart?.(
+                  {
+                    id: cartKey,
+                    cartKey,
+                    name,
+                    price,
+                    image,
+                    category,
+                  },
+                  qty
+                )
+              }
+            >
+              Add to Box · Rs {lineTotal}
             </button>
           </>
         )}
